@@ -9,8 +9,6 @@ let view = 0; // 0: without Turkish, 1: with it, 2: main dishes only, 3: dessert
 const cuisines = () => view ? [...D.cuisines, D.turkish[view - 1].cuisine] : D.cuisines;
 const uses = (p, i) => i === TURKISH ? D.turkish[view - 1].counts[rowOf.get(p)] : byName.get(p)[i];
 const picks = [];
-const narrow = matchMedia("(max-width: 60rem)");
-const opened = new Set();
 let chosen = D.cuisines.findIndex(c => c.id === "italian");
 
 /* Try it: naive Bayes with every cuisine equally likely beforehand (same sum as tools/build.py). */
@@ -40,8 +38,15 @@ function showPicks() {
   }));
 }
 
-/* The family tree: nested lists, drawn sideways on wide screens and as an outline on narrow ones. */
+/* The family tree: nested lists, drawn sideways on wide screens and top to bottom on narrow ones. */
 const leaves = node => node.kids ? node.kids.flatMap(leaves) : [node.cuisine];
+
+/* Turkish's branch goes first, so choosing a view shows where it landed without scrolling. */
+function turkishFirst(node) {
+  node.kids?.forEach(turkishFirst);
+  node.kids?.sort((a, b) => leaves(b).includes(TURKISH) - leaves(a).includes(TURKISH));
+}
+D.turkish.forEach(v => turkishFirst(v.tree));
 
 function drawTree() {
   const odds = picks.length ? probabilities() : null;
@@ -57,13 +62,7 @@ function drawTree() {
       li.lastChild.dataset.key = key;
       return li;
     }
-    const open = !narrow.matches || opened.has(key);
-    const limb = narrow.matches
-      ? el("button", { className: "limb", type: "button", ariaExpanded: String(open), onclick: () => { opened.has(key) ? opened.delete(key) : opened.add(key); drawTree(); } }, el("span", {}, node.label, chance))
-      : el("span", { className: "limb" }, el("span", {}, node.label, chance));
-    limb.dataset.key = key;
-    li.append(limb);
-    if (open) li.append(el("ul", {}, ...node.kids.map((k, j) => item(k, key + "." + j))));
+    li.append(el("span", { className: "limb" }, el("span", {}, node.label, chance)), el("ul", {}, ...node.kids.map((k, j) => item(k, key + "." + j))));
     return li;
   };
   $("branches").replaceChildren(...currentTree().kids.map((k, j) => item(k, String(j))));
@@ -73,16 +72,6 @@ function drawTree() {
 function show(i) { choose(i); $("cuisine").scrollIntoView(); }
 
 const currentTree = () => view ? D.turkish[view - 1].tree : D.tree;
-
-/* The list positions leading down to one cuisine, so a phone can open the way to it. */
-function pathTo(node, cuisine, key) {
-  if (!node.kids) return node.cuisine === cuisine ? [] : null;
-  for (const [j, kid] of node.kids.entries()) {
-    const found = pathTo(kid, cuisine, key === "" ? String(j) : key + "." + j);
-    if (found) return key === "" ? found : [key, ...found];
-  }
-  return null;
-}
 
 const VERDICTS = [
   "Three tidy families. Greek sits by Italian, African by Middle Eastern. So where would you put Turkish?",
@@ -95,8 +84,6 @@ const VERDICTS = [
 function setView(next) {
   view = next;
   if (!view && chosen === TURKISH) chosen = D.cuisines.findIndex(c => c.id === "italian");
-  opened.clear();
-  if (view) pathTo(currentTree(), TURKISH, "").forEach(key => opened.add(key));
   $("verdict").textContent = VERDICTS[view];
   $("odds").textContent = `Odds assume all ${cuisines().length} cuisines are equally likely.`;
   document.querySelectorAll("[data-view]").forEach(b => b.ariaPressed = String(Number(b.dataset.view) === view));
@@ -146,7 +133,6 @@ $("examples").replaceChildren("Try: ", ...[["soy sauce", "ginger"], ["olive", "b
   onclick: () => { picks.splice(0, picks.length, ...set); $("msg").textContent = ""; showPicks(); }
 })));
 $("score").textContent = `The ingredient guesser was tested on recipes it had not seen. Averaged over the cuisines, its first guess was right ${pct(D.score.top1)} of the time and its top three ${pct(D.score.top3)}. A blind guess: ${pct(1 / D.cuisines.length)}.`;
-narrow.onchange = drawTree;
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => setView(Number(b.dataset.view)));
 picks.push("soy sauce", "ginger");
 setView(0);
