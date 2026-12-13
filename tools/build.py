@@ -116,7 +116,10 @@ def analyse(keys):
             order.append(node[0][0])
             return {"label": label, "cuisine": node[0][0]}
         kids = children(node)
-        return {"label": label, "kids": [branch(k, [c for o in kids if o is not k for c in o[0]]) for k in kids]}
+        out = {"label": label, "kids": [branch(k, [c for o in kids if o is not k for c in o[0]]) for k in kids]}
+        if others:
+            out["held"] = round(stable[frozenset(node[0])])   # how many of the RESAMPLES brought this fork back
+        return out
 
     tree = branch(root, [])
     info = {}

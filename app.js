@@ -7,6 +7,7 @@ const rowOf = new Map(D.ingredients.map((row, i) => [row[0], i]));
 const ADDED = D.cuisines.length;
 // 0: nothing added. Then Turkish: all, main dishes, desserts, Food.com's. Then a second Spanish, Iraqi, Pakistani, Russian.
 let view = 0;
+let newcomer = 1;   // the one picked in the menu, shown or not
 const cuisines = () => view ? [...D.cuisines, D.views[view - 1].cuisine] : D.cuisines;
 const uses = (p, i) => i === ADDED ? D.views[view - 1].counts[rowOf.get(p)] : byName.get(p)[i];
 const picks = [];
@@ -68,13 +69,29 @@ function compare(tree) {
 
 const list = names => names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0];
 
+/* What moved: each top branch of the new tree, by the families its cuisines came from. A family that mostly
+   stayed together is counted; the cuisines that went elsewhere are named. */
+function movedRows(tree) {
+  return tree.kids.map(branch => {
+    const here = leaves(branch);
+    const from = families.flatMap(f => {
+      const got = f.members.filter(i => here.includes(i));
+      if (!got.length) return [];
+      if (got.length === f.members.length) return [el("li", { textContent: `The ${f.name} family, all ${got.length}` })];
+      if (got.length > f.members.length / 2) return [el("li", { textContent: `${got.length} of the ${f.members.length} in the ${f.name} family` })];
+      return [el("li", { className: "gone", textContent: `${list(got.map(i => cuisines()[i].name))}, from the ${f.name} family` })];
+    });
+    if (here.includes(ADDED)) from.push(el("li", {}, el("mark", { textContent: cuisines()[ADDED].name + ", new" })));
+    return el("li", {}, el("b", { textContent: branch.kids ? branch.label : cuisines()[branch.cuisine].name }), el("ul", {}, ...from));
+  });
+}
+
 function showChanges() {
-  if (!view) { $("changes").textContent = ""; return; }
-  const { tags, broken, merged } = compare(currentTree());
-  const out = [`Top branches: ${currentTree().kids.length}, against ${D.tree.kids.length} before.`,
+  if (!view) { $("changes").replaceChildren(); return; }
+  const tree = currentTree(), { broken, merged } = compare(tree);
+  const out = [`${tree.kids.length} top branches, against ${D.tree.kids.length} before.`,
     ...merged.map(names => `The ${list(names)} families merged.`), ...broken.map(name => `The ${name} family broke up.`)];
-  if (tags.size) out.push(`${tags.size === 1 ? "One cuisine is" : tags.size + " cuisines are"} no longer with their family, marked in the tree.`);
-  $("changes").textContent = out.join(" ");
+  $("changes").replaceChildren(el("p", { textContent: out.join(" ") }), el("ul", { className: "moved" }, ...movedRows(tree)));
 }
 
 function drawTree() {
@@ -93,7 +110,9 @@ function drawTree() {
       li.lastChild.dataset.key = key;
       return li;
     }
-    li.append(el("span", { className: "limb" }, el("span", {}, node.label, chance)), el("ul", {}, ...node.kids.map((k, j) => item(k, key + "." + j))));
+    const held = node.held ? el("small", { textContent: node.held + "/100", title: `Came back in ${node.held} of 100 random redraws of the recipes` }) : "";
+    if (node.held < 90) li.classList.add("shaky");
+    li.append(el("span", { className: "limb" }, el("span", {}, node.label, chance), held), el("ul", {}, ...node.kids.map((k, j) => item(k, key + "." + j))));
     return li;
   };
   $("branches").replaceChildren(...currentTree().kids.map((k, j) => item(k, String(j))));
@@ -119,10 +138,12 @@ const VERDICTS = [
 function setView(next) {
   view = next;
   if (!view && chosen === ADDED) chosen = D.cuisines.findIndex(c => c.id === "italian");
-  $("verdict").textContent = VERDICTS[view];
+  if (view) newcomer = view;
+  $("newcomer").value = String(newcomer);
+  const added = D.views[newcomer - 1].cuisine.name;
+  $("verdict").textContent = view || newcomer === 1 ? VERDICTS[view] : `The tree without the newcomer: three families. Where would you put ${added}?`;
   $("odds").textContent = `Odds assume all ${cuisines().length} cuisines are equally likely.`;
-  document.querySelectorAll("[data-view]").forEach(b => b.ariaPressed = String(Number(b.dataset.view) === view));
-  $("others").value = view >= 5 ? String(view) : "";
+  document.querySelectorAll("[data-side]").forEach(b => b.ariaPressed = String(Number(b.dataset.side) === Number(view > 0)));
   showChanges();
   choose(view ? ADDED : chosen);
   showPicks();
@@ -171,13 +192,8 @@ $("examples").replaceChildren("Try: ", ...[["soy sauce", "ginger"], ["olive", "b
   onclick: () => { touched = true; picks.splice(0, picks.length, ...set); $("msg").textContent = ""; showPicks(); }
 })));
 $("score").textContent = `The ingredient guesser was tested on recipes it had not seen. Averaged over the cuisines, its first guess was right ${pct(D.score.top1)} of the time and its top three ${pct(D.score.top3)}. A blind guess: ${pct(1 / D.cuisines.length)}.`;
-document.querySelectorAll("[data-view]").forEach(b => {
-  const view = Number(b.dataset.view);
-  b.onclick = () => setView(view);
-  b.append(el("small", { textContent: `${(view ? D.views[view - 1].tree : D.tree).kids.length} branches` }));
-});
-for (const option of $("others").options) if (option.value) option.textContent += `, ${D.views[option.value - 1].tree.kids.length} branches`;
-$("others").onchange = e => setView(Number(e.target.value));
+document.querySelectorAll("[data-side]").forEach(b => b.onclick = () => setView(Number(b.dataset.side) && newcomer));
+$("newcomer").onchange = e => setView(Number(e.target.value));
 $("reveal").onclick = () => setView(1);   // the link itself scrolls to the tree
 picks.push("soy sauce", "ginger");
 setView(0);

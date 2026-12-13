@@ -23,11 +23,10 @@
     <h1>One <span class="misreg" data-text="cuisine">cuisine</span> can redraw the tree</h1>
     <p>By their ingredients, 23 cuisines fall into three tidy families. Add Turkish and the tree is redrawn.</p>
     <p><a class="btn btn--secondary" id="reveal" href="#tree">Add Turkish and see</a></p>
-    <p>Or pick ingredients and see which cuisines they suggest.</p>
   </div>
   <div class="try">
     <noscript><p>The ingredient picker needs JavaScript.</p></noscript>
-    <label for="add">Add an ingredient</label>
+    <label for="add">Or guess a cuisine from its ingredients</label>
     <div class="try__row">
       <input id="add" list="all" autocomplete="off" placeholder="for example, butter">
       <button class="btn btn--primary" id="addBtn" type="button">Add</button>
@@ -44,25 +43,26 @@
 <section class="wrap" id="tree">
   <h2>A family tree</h2>
   <p class="lede">Each branch names what it uses more than its neighbours. Your ingredients light up the likely ones.</p>
-  <div class="views" role="group" aria-label="Turkish cuisine in the tree">
-    <button type="button" class="btn" data-view="0">Without Turkish</button>
-    <button type="button" class="btn" data-view="1">Now add Turkish</button>
-    <button type="button" class="btn" data-view="2">Only its main dishes</button>
-    <button type="button" class="btn" data-view="3">Only its desserts</button>
-    <button type="button" class="btn" data-view="4">Food.com’s Turkish</button>
-  </div>
+  <p class="lede">A fork’s number says how often it came back when we drew the recipes again at random, 100 times. Under 80 it is not drawn; under 90 its line is dashed.</p>
   <div class="views">
-    <label class="note" for="others">Other newcomers</label>
-    <select id="others">
-      <option value="">Choose one</option>
+    <label for="newcomer">Newcomer</label>
+    <select id="newcomer">
+      <option value="1">Turkish</option>
+      <option value="2">Turkish, main dishes only</option>
+      <option value="3">Turkish, desserts only</option>
+      <option value="4">Turkish, from Food.com</option>
       <option value="5">A second Spanish</option>
       <option value="6">Iraqi</option>
       <option value="7">Pakistani</option>
       <option value="8">Russian</option>
     </select>
+    <div class="views" role="group" aria-label="Show the tree without or with the newcomer">
+      <button type="button" class="btn" data-side="0">Without it</button>
+      <button type="button" class="btn" data-side="1">With it</button>
+    </div>
   </div>
   <p class="verdict" id="verdict" role="status"></p>
-  <p class="changes" id="changes" role="status"></p>
+  <div class="changes" id="changes" role="status"></div>
   <noscript><p>The tree needs JavaScript.</p></noscript>
   <ul class="tree" id="branches"></ul>
 </section>
