@@ -11,3 +11,6 @@ What sets 23 cuisines apart: a family tree split by ingredients, a closer look a
 Recipes: [CulinaryDB](https://cosylab.iiitd.edu.in/culinarydb/) (CC BY-NC-SA 3.0), taken from the prepared copy in
 [claudiocaprioli/ingredient-combination](https://github.com/claudiocaprioli/ingredient-combination).
 `data/edgelist.csv` and `data.js` carry that licence: non-commercial, with attribution, share alike.
+
+The code is [MIT](LICENSE). That licence does not cover the recipe data: `data/edgelist.csv` and `data.js` stay
+under CC BY-NC-SA 3.0 as above.
