@@ -1,0 +1,4 @@
+docs/
+.hallmark/
+_site/
+__pycache__/
