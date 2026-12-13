@@ -10,6 +10,7 @@ let view = 0;
 const cuisines = () => view ? [...D.cuisines, D.views[view - 1].cuisine] : D.cuisines;
 const uses = (p, i) => i === ADDED ? D.views[view - 1].counts[rowOf.get(p)] : byName.get(p)[i];
 const picks = [];
+let touched = false;   // the tree lights up only for ingredients the visitor chose
 let chosen = D.cuisines.findIndex(c => c.id === "italian");
 
 /* Try it: naive Bayes with every cuisine equally likely beforehand (same sum as tools/build.py). */
@@ -25,7 +26,7 @@ function probabilities() {
 function showPicks() {
   $("picks").replaceChildren(...picks.map(p => el("li", {}, el("button", {
     className: "btn", type: "button", textContent: p + " ×", ariaLabel: "Remove " + p,
-    onclick: () => { picks.splice(picks.indexOf(p), 1); showPicks(); }
+    onclick: () => { touched = true; picks.splice(picks.indexOf(p), 1); showPicks(); }
   }))));
   drawTree();
   if (!picks.length) { $("ranking").replaceChildren(); return; }
@@ -49,8 +50,36 @@ function addedFirst(node) {
 }
 D.views.forEach(v => addedFirst(v.tree));
 
+/* What a view did to the three families of the tree without any newcomer. A family's home is the top branch
+   holding more than half of it. With no home it has broken up; families sharing one have merged. */
+const families = D.tree.kids.map(k => ({ name: k.label.split(", ")[0], members: leaves(k) }));
+function compare(tree) {
+  const branches = tree.kids.map(leaves);
+  const tags = new Map(), broken = [];
+  const homes = families.map(f => {
+    const home = branches.findIndex(b => f.members.filter(i => b.includes(i)).length > f.members.length / 2);
+    if (home < 0) broken.push(f.name);
+    f.members.filter(i => !branches[home]?.includes(i)).forEach(i => tags.set(i, `${home < 0 ? "was in" : "left"} the ${f.name} family`));
+    return home;
+  });
+  const merged = branches.map((_, b) => families.filter((f, j) => homes[j] === b).map(f => f.name)).filter(names => names.length > 1);
+  return { tags, broken, merged };
+}
+
+const list = names => names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0];
+
+function showChanges() {
+  if (!view) { $("changes").textContent = ""; return; }
+  const { tags, broken, merged } = compare(currentTree());
+  const out = [`Top branches: ${currentTree().kids.length}, against ${D.tree.kids.length} before.`,
+    ...merged.map(names => `The ${list(names)} families merged.`), ...broken.map(name => `The ${name} family broke up.`)];
+  if (tags.size) out.push(`${tags.size === 1 ? "One cuisine is" : tags.size + " cuisines are"} no longer with their family, marked in the tree.`);
+  $("changes").textContent = out.join(" ");
+}
+
 function drawTree() {
-  const odds = picks.length ? probabilities() : null;
+  const odds = touched && picks.length ? probabilities() : null;
+  const tags = view ? compare(currentTree()).tags : new Map();
   const focus = document.activeElement?.dataset?.key;
   const item = (node, key) => {
     const p = odds ? leaves(node).reduce((s, i) => s + odds[i], 0) : 0;
@@ -60,6 +89,7 @@ function drawTree() {
       li.append(el("span", { className: "limb" }, el("span", { textContent: node.label })),
         el("button", { className: "name", type: "button", ariaPressed: String(node.cuisine === chosen), onclick: () => show(node.cuisine) },
           cuisines()[node.cuisine].name, chance));
+      if (tags.has(node.cuisine)) li.lastChild.append(el("small", { textContent: tags.get(node.cuisine) }));
       li.lastChild.dataset.key = key;
       return li;
     }
@@ -77,7 +107,7 @@ const currentTree = () => view ? D.views[view - 1].tree : D.tree;
 const VERDICTS = [
   "Three tidy families. Greek sits by Italian, African by Middle Eastern. So where would you put Turkish?",
   "Not with Greek, not with the Middle East. Turkish lands on its own beside butter, flour and egg, and the other two families merge into one.",
-  "Count only its main dishes and Turkish crosses over to olive oil, with Greek, Italian and Middle Eastern. Its sweets, soups, salads and breakfasts had pulled it to Europe. The other cuisines still count every recipe.",
+  "Count only its main dishes and Turkish crosses over to olive oil, with Greek, Italian and Middle Eastern. Its sweets, soups, salads and breakfasts had pulled it to Europe. Even so the tree does not go back: it has five top branches, with Indian alone. The other cuisines still count every recipe.",
   "Desserts alone go straight back to butter, flour and egg, closest to Scandinavian, British and Central European cooking. That was the pull. The other cuisines still count every recipe.",
   "Now take the recipes Food.com’s users labelled Turkish instead. Turkish pairs off with Middle Eastern cooking, as you might expect. The tree still does not go back: it has five top branches, and Indian stands alone. Same cuisine name, different recipes.",
   "Add a second Spanish collection, from Food.com. It lands right beside the first, just where it should. The three families still break into eight branches.",
@@ -92,6 +122,8 @@ function setView(next) {
   $("verdict").textContent = VERDICTS[view];
   $("odds").textContent = `Odds assume all ${cuisines().length} cuisines are equally likely.`;
   document.querySelectorAll("[data-view]").forEach(b => b.ariaPressed = String(Number(b.dataset.view) === view));
+  $("others").value = view >= 5 ? String(view) : "";
+  showChanges();
   choose(view ? ADDED : chosen);
   showPicks();
 }
@@ -106,6 +138,7 @@ function add(text) {
   }
   $("msg").textContent = "";
   $("add").value = "";
+  touched = true;
   if (!picks.includes(name)) picks.push(name);
   showPicks();
 }
@@ -135,9 +168,16 @@ $("add").onkeydown = e => { if (e.key === "Enter") add(e.target.value); };
 $("add").oninput = e => { if (e.inputType === "insertReplacementText" || !e.inputType) add(e.target.value); };
 $("examples").replaceChildren("Try: ", ...[["soy sauce", "ginger"], ["olive", "basil"], ["lime", "cilantro"]].map(set => el("button", {
   className: "btn", type: "button", textContent: set.join(" and "),
-  onclick: () => { picks.splice(0, picks.length, ...set); $("msg").textContent = ""; showPicks(); }
+  onclick: () => { touched = true; picks.splice(0, picks.length, ...set); $("msg").textContent = ""; showPicks(); }
 })));
 $("score").textContent = `The ingredient guesser was tested on recipes it had not seen. Averaged over the cuisines, its first guess was right ${pct(D.score.top1)} of the time and its top three ${pct(D.score.top3)}. A blind guess: ${pct(1 / D.cuisines.length)}.`;
-document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => setView(Number(b.dataset.view)));
+document.querySelectorAll("[data-view]").forEach(b => {
+  const view = Number(b.dataset.view);
+  b.onclick = () => setView(view);
+  b.append(el("small", { textContent: `${(view ? D.views[view - 1].tree : D.tree).kids.length} branches` }));
+});
+for (const option of $("others").options) if (option.value) option.textContent += `, ${D.views[option.value - 1].tree.kids.length} branches`;
+$("others").onchange = e => setView(Number(e.target.value));
+$("reveal").onclick = () => setView(1);   // the link itself scrolls to the tree
 picks.push("soy sauce", "ginger");
 setView(0);

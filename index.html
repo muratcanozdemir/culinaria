@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Culinaria: cuisine fingerprints</title>
-<meta name="description" content="What sets 23 cuisines apart, measured from 45,592 recipes.">
+<title>Culinaria: one cuisine can redraw the tree</title>
+<meta name="description" content="23 cuisines fall into three tidy families. Add Turkish and the tree is redrawn.">
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -20,9 +20,10 @@
 <main id="top">
 <section class="hero wrap">
   <div class="hero__say">
-    <h1>What gives a <span class="misreg" data-text="cuisine">cuisine</span> away?</h1>
-    <p>Pick ingredients and see which cuisines they suggest.</p>
-    <p><a class="btn btn--secondary" href="#tree">See the family tree</a></p>
+    <h1>One <span class="misreg" data-text="cuisine">cuisine</span> can redraw the tree</h1>
+    <p>By their ingredients, 23 cuisines fall into three tidy families. Add Turkish and the tree is redrawn.</p>
+    <p><a class="btn btn--secondary" id="reveal" href="#tree">Add Turkish and see</a></p>
+    <p>Or pick ingredients and see which cuisines they suggest.</p>
   </div>
   <div class="try">
     <noscript><p>The ingredient picker needs JavaScript.</p></noscript>
@@ -50,14 +51,18 @@
     <button type="button" class="btn" data-view="3">Only its desserts</button>
     <button type="button" class="btn" data-view="4">Food.com’s Turkish</button>
   </div>
-  <div class="views" role="group" aria-label="Other cuisines in the tree">
-    <span class="note">Other newcomers:</span>
-    <button type="button" class="btn" data-view="5">A second Spanish</button>
-    <button type="button" class="btn" data-view="6">Iraqi</button>
-    <button type="button" class="btn" data-view="7">Pakistani</button>
-    <button type="button" class="btn" data-view="8">Russian</button>
+  <div class="views">
+    <label class="note" for="others">Other newcomers</label>
+    <select id="others">
+      <option value="">Choose one</option>
+      <option value="5">A second Spanish</option>
+      <option value="6">Iraqi</option>
+      <option value="7">Pakistani</option>
+      <option value="8">Russian</option>
+    </select>
   </div>
   <p class="verdict" id="verdict" role="status"></p>
+  <p class="changes" id="changes" role="status"></p>
   <noscript><p>The tree needs JavaScript.</p></noscript>
   <ul class="tree" id="branches"></ul>
 </section>
