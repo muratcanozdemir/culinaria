@@ -5,7 +5,7 @@ const pct = v => v < 0.005 ? "<1%" : Math.round(v * 100) + "%";
 const byName = new Map(D.ingredients.map(row => [row[0], row.slice(1)]));
 const rowOf = new Map(D.ingredients.map((row, i) => [row[0], i]));
 const TURKISH = D.cuisines.length;
-let view = 0; // 0: without Turkish, 1: with it, 2: with its main dishes only
+let view = 0; // 0: without Turkish, 1: with it, 2: main dishes only, 3: desserts only
 const cuisines = () => view ? [...D.cuisines, D.turkish[view - 1].cuisine] : D.cuisines;
 const uses = (p, i) => i === TURKISH ? D.turkish[view - 1].counts[rowOf.get(p)] : byName.get(p)[i];
 const picks = [];
@@ -87,7 +87,8 @@ function pathTo(node, cuisine, key) {
 const VERDICTS = [
   "Three tidy families. Greek sits by Italian, African by Middle Eastern. So where would you put Turkish?",
   "Not with Greek, not with the Middle East. Turkish lands on its own beside butter, flour and egg, and the other two families merge into one.",
-  "Count only its main dishes and Turkish crosses over to olive oil, with Greek, Italian and Middle Eastern. Its sweets, soups, salads and breakfasts had pulled it to Europe. The other cuisines still count every recipe."
+  "Count only its main dishes and Turkish crosses over to olive oil, with Greek, Italian and Middle Eastern. Its sweets, soups, salads and breakfasts had pulled it to Europe. The other cuisines still count every recipe.",
+  "Desserts alone go straight back to butter, flour and egg, closest to Scandinavian, British and Central European cooking. That was the pull. The other cuisines still count every recipe."
 ];
 
 function setView(next) {

@@ -155,9 +155,9 @@ def show(node, depth=0):
     for k in node.get("kids", []):
         show(k, depth + 1)
 
-# The same tree again with Turkish in it: all its recipes, then only its main dishes.
+# The same tree again with Turkish in it: all its recipes, only its main dishes, only its desserts.
 views = []
-for keys in (turkish, [k for k in turkish if dish[k] == "ana yemek"]):
+for keys in (turkish, [k for k in turkish if dish[k] == "ana yemek"], [k for k in turkish if dish[k] == "tatlı"]):
     t_tree, t_info, t_used = analyse(others + keys)
     views.append({"tree": numbered(t_tree), "cuisine": t_info["turkish"], "counts": [t_used["turkish"][g] for g in ingredients]})
     print(f"\n== with Turkish, {len(keys)} recipes, near {t_info['turkish']['near']}")
