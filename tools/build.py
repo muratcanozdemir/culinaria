@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data.js from data/edgelist.csv and data/turkish.csv. Standard library only:  python3 -I tools/build.py"""
+"""Build data.js from the CSV files in data/. Standard library only:  python3 -I tools/build.py"""
 import csv, json, math, random
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -30,6 +30,18 @@ with open(ROOT / "data" / "turkish.csv", newline="", encoding="utf-8") as f:
         recipes[row["id"]].add(row["ingredient"])
         cuisine_of[row["id"]] = "turkish"
         dish[row["id"]] = row["dish"]
+# Turkish as Food.com's users label it: a second collection, only ever used in place of the one above. Only its totals are
+# kept, so stand-in recipes are dealt from them, each ingredient on its own. Shares and likeness come out exact; the
+# resampling that decides which forks to merge is approximate for this collection.
+with open(ROOT / "data" / "turkish_foodcom_totals.csv", newline="", encoding="utf-8") as f:
+    totals = {row["ingredient"]: int(row["recipes"]) for row in csv.DictReader(f, delimiter=";")}
+foodcom = [f"fc{i}" for i in range(totals.pop("(all)"))]
+for k in foodcom:
+    recipes[k], cuisine_of[k] = set(), "turkish"
+deal = random.Random(0)
+for g, n in sorted(totals.items()):
+    for k in deal.sample(foodcom, n):
+        recipes[k].add(g)
 
 def count(by):
     return {c: Counter(g for recipe in rs for g in recipe) for c, rs in by.items()}
@@ -115,7 +127,7 @@ def analyse(keys):
     return tree, info, used
 
 others = [k for k in recipes if cuisine_of[k] != "turkish"]
-turkish = [k for k in recipes if cuisine_of[k] == "turkish"]
+turkish = [k for k in recipes if k in dish]
 tree, info, used = analyse(others)
 order = list(info)
 ids = sorted(order)
@@ -155,9 +167,9 @@ def show(node, depth=0):
     for k in node.get("kids", []):
         show(k, depth + 1)
 
-# The same tree again with Turkish in it: all its recipes, only its main dishes, only its desserts.
+# The same tree again with Turkish in it: all its recipes, only its main dishes, only its desserts, Food.com's.
 views = []
-for keys in (turkish, [k for k in turkish if dish[k] == "ana yemek"], [k for k in turkish if dish[k] == "tatlı"]):
+for keys in (turkish, [k for k in turkish if dish[k] == "ana yemek"], [k for k in turkish if dish[k] == "tatlı"], foodcom):
     t_tree, t_info, t_used = analyse(others + keys)
     views.append({"tree": numbered(t_tree), "cuisine": t_info["turkish"], "counts": [t_used["turkish"][g] for g in ingredients]})
     print(f"\n== with Turkish, {len(keys)} recipes, near {t_info['turkish']['near']}")
@@ -172,6 +184,6 @@ data = {
     "turkish": views,
     "score": {k: round(v, 3) for k, v in evaluate().items()},
 }
-(ROOT / "data.js").write_text("// Built by tools/build.py. Derived from CulinaryDB (CC BY-NC-SA 3.0) and a Turkish recipe set (MIT).\nwindow.DATA = "
+(ROOT / "data.js").write_text("// Built by tools/build.py. Derived from CulinaryDB (CC BY-NC-SA 3.0) and two Turkish recipe collections (see README).\nwindow.DATA = "
                               + json.dumps(data, separators=(",", ":"), ensure_ascii=False) + ";\n", encoding="utf-8")
 print("score:", data["score"])
