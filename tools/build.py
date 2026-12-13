@@ -11,7 +11,7 @@ RESAMPLES, STABLE = 100, 80
 SKIP = {"misc_central_american", "misc_dutch", "misc_belgian"}   # too few recipes
 NAMES = {"american": "US American", "british_isles": "British Isles", "middle_east": "Middle Eastern",
          "misc_portuguese": "Portuguese", "south_east_asia": "Southeast Asian", "australasian": "Australasian",
-         "central_european": "Central European", "turkish": "Turkish", "east_european": "Eastern European", "south_american": "South American"}
+         "central_european": "Central European", "spanish_again": "Second Spanish", "turkish": "Turkish", "east_european": "Eastern European", "south_american": "South American"}
 ALPHA = 0.1
 
 recipes, cuisine_of, type_of = defaultdict(set), {}, {}
@@ -30,18 +30,24 @@ with open(ROOT / "data" / "turkish.csv", newline="", encoding="utf-8") as f:
         recipes[row["id"]].add(row["ingredient"])
         cuisine_of[row["id"]] = "turkish"
         dish[row["id"]] = row["dish"]
-# Turkish as Food.com's users label it: a second collection, only ever used in place of the one above. Only its totals are
-# kept, so stand-in recipes are dealt from them, each ingredient on its own. Shares and likeness come out exact; the
-# resampling that decides which forks to merge is approximate for this collection.
-with open(ROOT / "data" / "turkish_foodcom_totals.csv", newline="", encoding="utf-8") as f:
-    totals = {row["ingredient"]: int(row["recipes"]) for row in csv.DictReader(f, delimiter=";")}
-foodcom = [f"fc{i}" for i in range(totals.pop("(all)"))]
-for k in foodcom:
-    recipes[k], cuisine_of[k] = set(), "turkish"
-deal = random.Random(0)
-for g, n in sorted(totals.items()):
-    for k in deal.sample(foodcom, n):
-        recipes[k].add(g)
+# Food.com's labels, each only ever added on its own. Only their totals are kept, so stand-in recipes are dealt from them,
+# each ingredient on its own. Shares and likeness come out exact; the resampling that decides which forks to merge is
+# approximate for these.
+FOODCOM = {"Turkish": "turkish", "Spanish": "spanish_again", "Iraqi": "iraqi", "Pakistani": "pakistani", "Russian": "russian"}
+ADDED = set(FOODCOM.values())
+totals = defaultdict(dict)
+with open(ROOT / "data" / "foodcom_totals.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f, delimiter=";"):
+        totals[row["cuisine"]][row["ingredient"]] = int(row["recipes"])
+foodcom = {}
+for label, c in FOODCOM.items():
+    foodcom[label] = keys = [f"fc-{c}-{i}" for i in range(totals[label].pop("(all)"))]
+    for k in keys:
+        recipes[k], cuisine_of[k] = set(), c
+    deal = random.Random(0)
+    for g, n in sorted(totals[label].items()):
+        for k in deal.sample(keys, n):
+            recipes[k].add(g)
 
 def count(by):
     return {c: Counter(g for recipe in rs for g in recipe) for c, rs in by.items()}
@@ -126,7 +132,7 @@ def analyse(keys):
         }
     return tree, info, used
 
-others = [k for k in recipes if cuisine_of[k] != "turkish"]
+others = [k for k in recipes if cuisine_of[k] not in ADDED]
 turkish = [k for k in recipes if k in dish]
 tree, info, used = analyse(others)
 order = list(info)
@@ -157,9 +163,9 @@ def evaluate():
     return {f"top{n}": sum(h[i] / h[2] for h in hit.values()) / len(ids) for i, n in enumerate((1, 3))}
 
 def numbered(node):
-    """Swap cuisine ids for their place in the page's list; Turkish comes after the others."""
+    """Swap cuisine ids for their place in the page's list; a view's added cuisine comes after the others."""
     if "cuisine" in node:
-        return {**node, "cuisine": (order + ["turkish"]).index(node["cuisine"])}
+        return {**node, "cuisine": order.index(node["cuisine"]) if node["cuisine"] in order else len(order)}
     return {**node, "kids": [numbered(k) for k in node["kids"]]}
 
 def show(node, depth=0):
@@ -167,13 +173,16 @@ def show(node, depth=0):
     for k in node.get("kids", []):
         show(k, depth + 1)
 
-# The same tree again with Turkish in it: all its recipes, only its main dishes, only its desserts, Food.com's.
+# The same tree again with one cuisine added. Turkish: all its recipes, only its main dishes, only its desserts, Food.com's.
+# Then other Food.com labels.
 views = []
-for keys in (turkish, [k for k in turkish if dish[k] == "ana yemek"], [k for k in turkish if dish[k] == "tatlı"], foodcom):
-    t_tree, t_info, t_used = analyse(others + keys)
-    views.append({"tree": numbered(t_tree), "cuisine": t_info["turkish"], "counts": [t_used["turkish"][g] for g in ingredients]})
-    print(f"\n== with Turkish, {len(keys)} recipes, near {t_info['turkish']['near']}")
-    show(t_tree)
+for keys in (turkish, [k for k in turkish if dish[k] == "ana yemek"], [k for k in turkish if dish[k] == "tatlı"],
+             foodcom["Turkish"], foodcom["Spanish"], foodcom["Iraqi"], foodcom["Pakistani"], foodcom["Russian"]):
+    added = cuisine_of[keys[0]]
+    v_tree, v_info, v_used = analyse(others + keys)
+    views.append({"tree": numbered(v_tree), "cuisine": v_info[added], "counts": [v_used[added][g] for g in ingredients]})
+    print(f"\n== with {added}, {len(keys)} recipes, near {v_info[added]['near']}, {len(v_tree['kids'])} top branches")
+    show(v_tree)
 
 data = {
     "alpha": ALPHA,
@@ -181,9 +190,9 @@ data = {
     "cuisines": [info[c] for c in order],
     # ingredient name, then how many recipes of each cuisine (in the order above) use it
     "ingredients": [[g, *[used[c][g] for c in order]] for g in ingredients],
-    "turkish": views,
+    "views": views,
     "score": {k: round(v, 3) for k, v in evaluate().items()},
 }
-(ROOT / "data.js").write_text("// Built by tools/build.py. Derived from CulinaryDB (CC BY-NC-SA 3.0) and two Turkish recipe collections (see README).\nwindow.DATA = "
+(ROOT / "data.js").write_text("// Built by tools/build.py. Derived from CulinaryDB (CC BY-NC-SA 3.0) a Turkish recipe collection and Food.com totals (see README).\nwindow.DATA = "
                               + json.dumps(data, separators=(",", ":"), ensure_ascii=False) + ";\n", encoding="utf-8")
 print("score:", data["score"])

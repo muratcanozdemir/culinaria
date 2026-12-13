@@ -53,7 +53,8 @@ section.hero { padding-block: clamp(var(--space-xl), 5vw, var(--space-2xl)); }
 .note { font-size: 0.875rem; color: var(--color-muted); }
 
 .scroll { overflow-x: auto; max-width: 100%; }
-.views { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.views { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+.views + .views { margin-top: var(--space-xs); }
 .views [data-view="0"][aria-pressed="true"] + [data-view="1"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .verdict { max-width: 45rem; min-height: 3.6em; margin-block: var(--space-md) var(--space-lg); font: var(--display-weight) 1.375rem/1.2 var(--font-display); }
 .new > .name { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--space-3xs); }

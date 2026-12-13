@@ -1,0 +1,957 @@
+cuisine;ingredient;recipes
+Turkish;(all);371
+Turkish;agave;1
+Turkish;allspice;16
+Turkish;almond;19
+Turkish;apple;6
+Turkish;apricot;10
+Turkish;artichoke;2
+Turkish;avocado;1
+Turkish;bacon;3
+Turkish;baking powder;8
+Turkish;baking soda;5
+Turkish;bamboo;1
+Turkish;banana;1
+Turkish;barley;1
+Turkish;basil;8
+Turkish;bay leaf;2
+Turkish;bean;6
+Turkish;beef;25
+Turkish;beet;2
+Turkish;beetroot;3
+Turkish;bread;21
+Turkish;bulgur;16
+Turkish;butter;74
+Turkish;butter bean;1
+Turkish;buttermilk;1
+Turkish;butternut;1
+Turkish;cabbage;4
+Turkish;canola oil;3
+Turkish;capsicum;46
+Turkish;caraway;1
+Turkish;cardamom;11
+Turkish;carrot;21
+Turkish;celery;9
+Turkish;chard;1
+Turkish;cheese;56
+Turkish;cherry;2
+Turkish;chestnut;2
+Turkish;chicken;45
+Turkish;chickpea;8
+Turkish;chili pepper;72
+Turkish;chive;1
+Turkish;chocolate;1
+Turkish;cider;1
+Turkish;cilantro;6
+Turkish;cinnamon;58
+Turkish;clove;13
+Turkish;coconut;1
+Turkish;coconut oil;1
+Turkish;coffee;6
+Turkish;condensed milk;1
+Turkish;coriander;20
+Turkish;corn;1
+Turkish;cornflour;3
+Turkish;cornstarch;5
+Turkish;cranberry;1
+Turkish;cream;17
+Turkish;cucumber;26
+Turkish;cumin;59
+Turkish;currant;12
+Turkish;curry powder;4
+Turkish;date;5
+Turkish;dill;36
+Turkish;egg;62
+Turkish;eggplant;28
+Turkish;fennel;1
+Turkish;fig;5
+Turkish;fish;1
+Turkish;flour;61
+Turkish;food coloring;6
+Turkish;fruit juice;1
+Turkish;garlic;136
+Turkish;gelatin;3
+Turkish;ginger;1
+Turkish;grape;4
+Turkish;green bean;7
+Turkish;green tea;1
+Turkish;harissa;1
+Turkish;hazelnut;4
+Turkish;honey;17
+Turkish;ice;2
+Turkish;jalapeno;1
+Turkish;jasmine;1
+Turkish;kidney bean;1
+Turkish;lamb;27
+Turkish;lard;1
+Turkish;leek;6
+Turkish;lemon;132
+Turkish;lentil;18
+Turkish;lettuce;10
+Turkish;lima bean;2
+Turkish;lime;6
+Turkish;mandarin;1
+Turkish;mango;1
+Turkish;margarine;8
+Turkish;marjoram;1
+Turkish;meat;2
+Turkish;milk;35
+Turkish;mint;66
+Turkish;mixed nut;2
+Turkish;mixed vegetable;1
+Turkish;molass;14
+Turkish;mushroom;9
+Turkish;mussel;1
+Turkish;mustard;3
+Turkish;mutton;2
+Turkish;nigella seed;1
+Turkish;nutmeg;9
+Turkish;oat;1
+Turkish;okra;2
+Turkish;olive;177
+Turkish;onion;143
+Turkish;onion red;24
+Turkish;orange;11
+Turkish;oregano;18
+Turkish;paprika;42
+Turkish;parsley;110
+Turkish;pasta;8
+Turkish;pea;7
+Turkish;peach;1
+Turkish;peanut oil;1
+Turkish;pear;1
+Turkish;pectin;1
+Turkish;pepper;170
+Turkish;phyllo;13
+Turkish;pine;18
+Turkish;pistachio;17
+Turkish;pomegranate;9
+Turkish;poppy seed;2
+Turkish;pork;1
+Turkish;potato;18
+Turkish;prune;2
+Turkish;pumpkin;2
+Turkish;quince;2
+Turkish;radish;1
+Turkish;raisin;10
+Turkish;raspberry;1
+Turkish;rice;37
+Turkish;rose;1
+Turkish;rosemary;3
+Turkish;saffron;4
+Turkish;salt;208
+Turkish;sauerkraut;1
+Turkish;scallion;33
+Turkish;semolina;3
+Turkish;sesame;20
+Turkish;shrimp;1
+Turkish;sirloin;1
+Turkish;soy milk;1
+Turkish;spinach;15
+Turkish;strawberry;1
+Turkish;sugar;92
+Turkish;sultana;1
+Turkish;sunflower;4
+Turkish;syrup;3
+Turkish;tangerine;1
+Turkish;taro;1
+Turkish;tea;2
+Turkish;thyme;14
+Turkish;tofu;2
+Turkish;tomato;128
+Turkish;topping;2
+Turkish;turkey;1
+Turkish;turmeric;11
+Turkish;turnip;1
+Turkish;vanilla;18
+Turkish;veal;3
+Turkish;vegetable broth;6
+Turkish;vegetable oil;28
+Turkish;vegetable stock;7
+Turkish;vinegar;25
+Turkish;walnut;22
+Turkish;water;115
+Turkish;watercress;2
+Turkish;wheat;5
+Turkish;wine;5
+Turkish;winter savory;1
+Turkish;wonton wrapper;1
+Turkish;yeast;15
+Turkish;yogurt;81
+Turkish;zucchini;10
+Spanish;(all);1893
+Spanish;allspice;9
+Spanish;almond;122
+Spanish;anchovy;12
+Spanish;apple;38
+Spanish;apricot;9
+Spanish;artichoke;50
+Spanish;asparagu;24
+Spanish;avocado;25
+Spanish;bacon;68
+Spanish;baguette;27
+Spanish;baking powder;28
+Spanish;baking soda;4
+Spanish;bamboo;2
+Spanish;banana;8
+Spanish;barley;2
+Spanish;bas;3
+Spanish;basil;79
+Spanish;bay leaf;117
+Spanish;bean;52
+Spanish;beef;82
+Spanish;beer;2
+Spanish;beet;1
+Spanish;beetroot;1
+Spanish;biscuit;3
+Spanish;black tea;1
+Spanish;blackberry;1
+Spanish;blackberry brandy;1
+Spanish;bonito;2
+Spanish;brandy;46
+Spanish;bread;156
+Spanish;broccoli;5
+Spanish;bulgur;1
+Spanish;bun;3
+Spanish;butter;213
+Spanish;butter bean;4
+Spanish;buttermilk;2
+Spanish;butternut;1
+Spanish;cabbage;21
+Spanish;canola oil;17
+Spanish;caper;59
+Spanish;capsicum;518
+Spanish;cardamom;3
+Spanish;carrot;101
+Spanish;cashew;2
+Spanish;catfish;1
+Spanish;cauliflower;19
+Spanish;celery;62
+Spanish;champagne;3
+Spanish;chard;6
+Spanish;chayote;1
+Spanish;cheese;213
+Spanish;cherry;9
+Spanish;chicken;439
+Spanish;chickpea;56
+Spanish;chili pepper;359
+Spanish;chive;27
+Spanish;chocolate;28
+Spanish;cider;6
+Spanish;cilantro;84
+Spanish;cinnamon;104
+Spanish;clam;61
+Spanish;clove;30
+Spanish;cocktail;1
+Spanish;cocoa;5
+Spanish;cocoa powder;3
+Spanish;coconut;6
+Spanish;coconut milk;2
+Spanish;cod;3
+Spanish;coffee;11
+Spanish;condensed milk;8
+Spanish;cooking spray;11
+Spanish;coriander;45
+Spanish;corn;38
+Spanish;corn oil;1
+Spanish;cornbread;1
+Spanish;cornflour;17
+Spanish;cornstarch;42
+Spanish;crab;2
+Spanish;crabmeat;5
+Spanish;cranberry;2
+Spanish;cream;94
+Spanish;cucumber;86
+Spanish;cumin;149
+Spanish;currant;2
+Spanish;curry powder;6
+Spanish;date;9
+Spanish;dill;8
+Spanish;duck;5
+Spanish;dulce de leche;1
+Spanish;egg;432
+Spanish;eggplant;29
+Spanish;endive;3
+Spanish;fennel;27
+Spanish;fig;9
+Spanish;fish;39
+Spanish;flour;240
+Spanish;food coloring;2
+Spanish;fruit juice;1
+Spanish;garlic;1106
+Spanish;gelatin;5
+Spanish;gin;2
+Spanish;ginger;13
+Spanish;gooseberry;1
+Spanish;grape;27
+Spanish;grapefruit;4
+Spanish;green bean;38
+Spanish;grouper;3
+Spanish;habanero;5
+Spanish;haddock;1
+Spanish;halibut;7
+Spanish;ham;107
+Spanish;haricot bean;3
+Spanish;hazelnut;7
+Spanish;honey;43
+Spanish;honeydew;1
+Spanish;horseradish;1
+Spanish;ice;33
+Spanish;icing;1
+Spanish;jalapeno;38
+Spanish;jasmine;2
+Spanish;jicama;1
+Spanish;kale;1
+Spanish;ketchup;5
+Spanish;kidney bean;2
+Spanish;kiwi;4
+Spanish;kumquat;1
+Spanish;ladyfinger;1
+Spanish;lager;2
+Spanish;lamb;19
+Spanish;lard;3
+Spanish;lavender;3
+Spanish;leek;21
+Spanish;lemon;413
+Spanish;lemongrass;1
+Spanish;lentil;13
+Spanish;lettuce;30
+Spanish;lima bean;6
+Spanish;lime;72
+Spanish;liquid smoke;1
+Spanish;lobster;17
+Spanish;lovage;1
+Spanish;lychee;1
+Spanish;macaroni;2
+Spanish;mace;2
+Spanish;madeira;6
+Spanish;mango;4
+Spanish;margarine;11
+Spanish;marjoram;9
+Spanish;meat;11
+Spanish;melon;6
+Spanish;meringue;1
+Spanish;merlot;5
+Spanish;milk;150
+Spanish;mint;44
+Spanish;mixed vegetable;2
+Spanish;molass;1
+Spanish;monkfish;2
+Spanish;mushroom;87
+Spanish;mussel;67
+Spanish;mustard;39
+Spanish;nectarine;5
+Spanish;nutmeg;43
+Spanish;oat;2
+Spanish;octopu;3
+Spanish;okra;1
+Spanish;olive;1259
+Spanish;onion;800
+Spanish;onion red;99
+Spanish;orange;156
+Spanish;oregano;142
+Spanish;oyster;4
+Spanish;papaya;3
+Spanish;paprika;406
+Spanish;parsley;469
+Spanish;parsnip;3
+Spanish;pasta;28
+Spanish;pea;149
+Spanish;peach;24
+Spanish;peanut;1
+Spanish;peanut butter;1
+Spanish;peanut oil;3
+Spanish;pear;12
+Spanish;pecan;3
+Spanish;pepper;959
+Spanish;perch;1
+Spanish;phyllo;1
+Spanish;pie crust;3
+Spanish;pig;1
+Spanish;pimenta;1
+Spanish;pimiento;45
+Spanish;pine;36
+Spanish;pineapple;18
+Spanish;pistachio;5
+Spanish;plum;2
+Spanish;pollock;2
+Spanish;pomegranate;2
+Spanish;poppy seed;1
+Spanish;pork;85
+Spanish;pork fat;3
+Spanish;potato;230
+Spanish;potato chip;3
+Spanish;prawn;24
+Spanish;prune;5
+Spanish;pumpkin;3
+Spanish;purslane;1
+Spanish;quail;2
+Spanish;quince;2
+Spanish;quinoa;6
+Spanish;rabbit;4
+Spanish;radish;3
+Spanish;raisin;33
+Spanish;raspberry;4
+Spanish;rice;291
+Spanish;rosemary;51
+Spanish;rum;21
+Spanish;rutabaga;1
+Spanish;saffron;210
+Spanish;sage;9
+Spanish;salmon;9
+Spanish;salt;906
+Spanish;sardine;3
+Spanish;scallion;98
+Spanish;scallop;23
+Spanish;sesame;7
+Spanish;shallot;54
+Spanish;sherry;102
+Spanish;shortening;8
+Spanish;shrimp;202
+Spanish;sirloin;6
+Spanish;snail;1
+Spanish;snapper;3
+Spanish;sourdough;9
+Spanish;soy sauce;18
+Spanish;spaghetti;9
+Spanish;spinach;43
+Spanish;spirit;1
+Spanish;spread;1
+Spanish;squash;4
+Spanish;squid;20
+Spanish;star anise;1
+Spanish;steak;20
+Spanish;strawberry;7
+Spanish;string bean;1
+Spanish;sugar;302
+Spanish;sultana;4
+Spanish;summer savory;1
+Spanish;sunflower;7
+Spanish;sweet potato;4
+Spanish;swordfish;3
+Spanish;syrup;13
+Spanish;tangerine;3
+Spanish;tarragon;16
+Spanish;tea;1
+Spanish;tequila;2
+Spanish;thyme;171
+Spanish;tofu;1
+Spanish;tomato;700
+Spanish;topping;4
+Spanish;trout;1
+Spanish;truffle;2
+Spanish;tuna;13
+Spanish;turkey;11
+Spanish;turmeric;53
+Spanish;turnip;7
+Spanish;vanilla;53
+Spanish;veal;9
+Spanish;vegetable broth;41
+Spanish;vegetable juice;10
+Spanish;vegetable oil;120
+Spanish;vegetable stock;26
+Spanish;vermouth;8
+Spanish;vinegar;291
+Spanish;vodka;7
+Spanish;walnut;15
+Spanish;water;349
+Spanish;water chestnut;2
+Spanish;watercress;3
+Spanish;wheat;11
+Spanish;whiskey;3
+Spanish;wine;311
+Spanish;wonton wrapper;1
+Spanish;yautia;1
+Spanish;yeast;19
+Spanish;yogurt;15
+Spanish;zucchini;42
+Iraqi;(all);108
+Iraqi;allspice;5
+Iraqi;almond;7
+Iraqi;apple;2
+Iraqi;apricot;2
+Iraqi;baking powder;6
+Iraqi;baking soda;1
+Iraqi;basil;2
+Iraqi;bean;4
+Iraqi;beef;7
+Iraqi;beet;1
+Iraqi;bread;4
+Iraqi;buckwheat;1
+Iraqi;butter;25
+Iraqi;buttermilk;1
+Iraqi;cabbage;1
+Iraqi;canola oil;3
+Iraqi;capsicum;2
+Iraqi;caraway;1
+Iraqi;cardamom;19
+Iraqi;carrot;4
+Iraqi;cashew;1
+Iraqi;celery;1
+Iraqi;cheese;4
+Iraqi;chicken;16
+Iraqi;chickpea;6
+Iraqi;chili pepper;12
+Iraqi;chocolate;1
+Iraqi;cilantro;10
+Iraqi;cinnamon;17
+Iraqi;clove;7
+Iraqi;cocoa powder;1
+Iraqi;coconut;2
+Iraqi;coconut milk;1
+Iraqi;coffee;3
+Iraqi;coriander;9
+Iraqi;corn oil;4
+Iraqi;cornstarch;3
+Iraqi;cucumber;2
+Iraqi;cumin;14
+Iraqi;currant;2
+Iraqi;curry powder;9
+Iraqi;date;7
+Iraqi;dill;4
+Iraqi;egg;16
+Iraqi;eggplant;7
+Iraqi;fish;3
+Iraqi;flour;19
+Iraqi;garlic;36
+Iraqi;ginger;7
+Iraqi;green bean;1
+Iraqi;hazelnut;1
+Iraqi;honey;2
+Iraqi;jasmine;1
+Iraqi;ketchup;1
+Iraqi;kidney bean;1
+Iraqi;kohlrabi;1
+Iraqi;ladyfinger;1
+Iraqi;lamb;19
+Iraqi;lemon;27
+Iraqi;lentil;1
+Iraqi;lime;14
+Iraqi;margarine;1
+Iraqi;meat;2
+Iraqi;milk;5
+Iraqi;mint;3
+Iraqi;molass;9
+Iraqi;mustard;1
+Iraqi;nutmeg;2
+Iraqi;okra;3
+Iraqi;olive;26
+Iraqi;onion;58
+Iraqi;orange;3
+Iraqi;orange roughy;1
+Iraqi;paprika;4
+Iraqi;parsley;14
+Iraqi;pasta;4
+Iraqi;pea;3
+Iraqi;pepper;44
+Iraqi;pine;3
+Iraqi;pistachio;3
+Iraqi;pomegranate;1
+Iraqi;pomfret;1
+Iraqi;potato;11
+Iraqi;prune;1
+Iraqi;pumpkin;1
+Iraqi;purslane;1
+Iraqi;radish;1
+Iraqi;raisin;6
+Iraqi;rice;27
+Iraqi;rutabaga;1
+Iraqi;saffron;5
+Iraqi;salt;71
+Iraqi;scallion;2
+Iraqi;semolina;1
+Iraqi;sesame;7
+Iraqi;shallot;1
+Iraqi;shortening;1
+Iraqi;spinach;2
+Iraqi;strawberry;1
+Iraqi;sugar;27
+Iraqi;sultana;1
+Iraqi;sunflower;1
+Iraqi;syrup;2
+Iraqi;tamarind;2
+Iraqi;tapioca;1
+Iraqi;thyme;3
+Iraqi;tofu;1
+Iraqi;tomato;45
+Iraqi;truffle;2
+Iraqi;tuna;1
+Iraqi;turmeric;15
+Iraqi;vanilla;2
+Iraqi;vegetable broth;2
+Iraqi;vegetable oil;20
+Iraqi;vegetable stock;1
+Iraqi;vinegar;4
+Iraqi;walnut;4
+Iraqi;water;46
+Iraqi;wheat;1
+Iraqi;wine;1
+Iraqi;yeast;1
+Iraqi;yogurt;5
+Iraqi;zucchini;5
+Pakistani;(all);163
+Pakistani;ajwain;2
+Pakistani;allspice;2
+Pakistani;almond;17
+Pakistani;amchoor;1
+Pakistani;apple;2
+Pakistani;apricot;1
+Pakistani;asafoetida;1
+Pakistani;baking powder;5
+Pakistani;banana;1
+Pakistani;barley;1
+Pakistani;bay leaf;3
+Pakistani;bean;3
+Pakistani;beef;9
+Pakistani;besan;1
+Pakistani;bread;1
+Pakistani;butter;12
+Pakistani;cabbage;1
+Pakistani;canola oil;2
+Pakistani;capsicum;10
+Pakistani;cardamom;37
+Pakistani;carom seed;1
+Pakistani;carrot;4
+Pakistani;cashew;2
+Pakistani;catfish;1
+Pakistani;cauliflower;1
+Pakistani;celery;1
+Pakistani;cereal;1
+Pakistani;cheese;2
+Pakistani;chicken;59
+Pakistani;chickpea;9
+Pakistani;chili pepper;116
+Pakistani;cilantro;14
+Pakistani;cinnamon;21
+Pakistani;clove;24
+Pakistani;coconut;5
+Pakistani;coconut milk;1
+Pakistani;cod;1
+Pakistani;coffee;2
+Pakistani;condensed milk;3
+Pakistani;coriander;83
+Pakistani;corn oil;1
+Pakistani;cornflour;2
+Pakistani;cornstarch;1
+Pakistani;cream;8
+Pakistani;cucumber;1
+Pakistani;cumin;70
+Pakistani;curd;2
+Pakistani;curry leaf;2
+Pakistani;curry powder;8
+Pakistani;date;2
+Pakistani;dill;1
+Pakistani;egg;23
+Pakistani;eggplant;1
+Pakistani;fennel;10
+Pakistani;fenugreek;6
+Pakistani;fish;3
+Pakistani;flour;20
+Pakistani;food coloring;6
+Pakistani;garam masala;41
+Pakistani;garlic;78
+Pakistani;ghee;8
+Pakistani;ginger;76
+Pakistani;green bean;1
+Pakistani;honey;1
+Pakistani;jalapeno;4
+Pakistani;ketchup;4
+Pakistani;kidney bean;1
+Pakistani;ladyfinger;1
+Pakistani;lamb;7
+Pakistani;lemon;29
+Pakistani;lentil;8
+Pakistani;lettuce;1
+Pakistani;lime;5
+Pakistani;mace;1
+Pakistani;mackerel;2
+Pakistani;mango;3
+Pakistani;margarine;1
+Pakistani;meat;3
+Pakistani;melon;2
+Pakistani;milk;18
+Pakistani;mint;14
+Pakistani;molass;1
+Pakistani;mustard;9
+Pakistani;mustard oil;2
+Pakistani;mutton;6
+Pakistani;nigella seed;5
+Pakistani;nutmeg;4
+Pakistani;oat;1
+Pakistani;okra;2
+Pakistani;olive;5
+Pakistani;onion;92
+Pakistani;onion red;1
+Pakistani;paprika;6
+Pakistani;parsley;1
+Pakistani;pasta;1
+Pakistani;pea;9
+Pakistani;peanut;1
+Pakistani;pear;1
+Pakistani;pepper;46
+Pakistani;pine;1
+Pakistani;pistachio;8
+Pakistani;plum;1
+Pakistani;pomegranate;2
+Pakistani;poppy seed;2
+Pakistani;potato;16
+Pakistani;prawn;3
+Pakistani;prune;1
+Pakistani;purslane;1
+Pakistani;raisin;7
+Pakistani;rice;18
+Pakistani;saffron;7
+Pakistani;salt;123
+Pakistani;scallion;5
+Pakistani;semolina;2
+Pakistani;sesame;2
+Pakistani;shrimp;1
+Pakistani;soy sauce;2
+Pakistani;spinach;6
+Pakistani;steak;1
+Pakistani;sugar;21
+Pakistani;sultana;3
+Pakistani;sunflower;3
+Pakistani;tamarind;10
+Pakistani;tandoori masala;1
+Pakistani;tomato;60
+Pakistani;turmeric;64
+Pakistani;vanilla;2
+Pakistani;vegetable oil;91
+Pakistani;vegetable stock;1
+Pakistani;vinegar;5
+Pakistani;walnut;3
+Pakistani;water;40
+Pakistani;watercress;1
+Pakistani;wheat;4
+Pakistani;yeast;1
+Pakistani;yogurt;32
+Pakistani;zucchini;4
+Russian;(all);733
+Russian;allspice;6
+Russian;almond;25
+Russian;apple;38
+Russian;apricot;10
+Russian;arrowroot;1
+Russian;avocado;2
+Russian;bacon;23
+Russian;bagel;1
+Russian;baguette;1
+Russian;baking powder;42
+Russian;baking soda;20
+Russian;bamboo;1
+Russian;banana;1
+Russian;barley;8
+Russian;basil;18
+Russian;bay leaf;23
+Russian;bean;8
+Russian;beef;117
+Russian;beer;3
+Russian;beet;78
+Russian;beetroot;5
+Russian;biscuit;2
+Russian;bison;1
+Russian;black tea;5
+Russian;blackberry;2
+Russian;brandy;4
+Russian;bread;28
+Russian;buckwheat;15
+Russian;bun;1
+Russian;butter;241
+Russian;buttermilk;8
+Russian;cabbage;88
+Russian;canola oil;10
+Russian;caper;8
+Russian;capsicum;43
+Russian;caraway;18
+Russian;cardamom;4
+Russian;carrot;120
+Russian;cauliflower;5
+Russian;caviar;5
+Russian;celery;67
+Russian;cereal;4
+Russian;cheese;103
+Russian;cherry;4
+Russian;chicken;92
+Russian;chili pepper;31
+Russian;chive;21
+Russian;chocolate;10
+Russian;cider;1
+Russian;cilantro;18
+Russian;cinnamon;40
+Russian;clam;1
+Russian;clove;23
+Russian;cocktail;1
+Russian;cocoa;2
+Russian;cocoa powder;5
+Russian;coconut;1
+Russian;coffee;11
+Russian;condensed milk;3
+Russian;cooking spray;7
+Russian;coriander;13
+Russian;corn;6
+Russian;corn oil;1
+Russian;cornflour;6
+Russian;cornstarch;17
+Russian;crab;1
+Russian;crabmeat;3
+Russian;cranberry;5
+Russian;cream;268
+Russian;cucumber;30
+Russian;cumin;8
+Russian;currant;4
+Russian;curry powder;4
+Russian;date;3
+Russian;dill;148
+Russian;egg;279
+Russian;eggplant;7
+Russian;fennel;10
+Russian;fenugreek;4
+Russian;fish;5
+Russian;flour;245
+Russian;food coloring;1
+Russian;garlic;179
+Russian;gelatin;10
+Russian;gin;1
+Russian;ginger;11
+Russian;goose;1
+Russian;grape;1
+Russian;grapefruit;1
+Russian;green bean;6
+Russian;haddock;1
+Russian;ham;10
+Russian;hazelnut;3
+Russian;herring;5
+Russian;honey;33
+Russian;honeydew;1
+Russian;horseradish;10
+Russian;ice;5
+Russian;jalapeno;2
+Russian;kale;1
+Russian;ketchup;14
+Russian;kidney bean;8
+Russian;ladyfinger;1
+Russian;lamb;11
+Russian;lard;1
+Russian;leek;9
+Russian;lemon;132
+Russian;lemongrass;1
+Russian;lentil;2
+Russian;lettuce;7
+Russian;lime;8
+Russian;macaroni;3
+Russian;mackerel;1
+Russian;madeira;1
+Russian;mango;2
+Russian;margarine;36
+Russian;marjoram;7
+Russian;meat;12
+Russian;milk;103
+Russian;milk powder;2
+Russian;mint;6
+Russian;molass;5
+Russian;mushroom;119
+Russian;mustard;37
+Russian;nectarine;1
+Russian;nigella seed;1
+Russian;nutmeg;26
+Russian;oat;5
+Russian;olive;111
+Russian;onion;332
+Russian;onion red;18
+Russian;orange;28
+Russian;oregano;9
+Russian;papaya;1
+Russian;paprika;39
+Russian;parsley;113
+Russian;parsnip;7
+Russian;pasta;30
+Russian;pea;26
+Russian;peach;4
+Russian;peanut;1
+Russian;peanut oil;1
+Russian;pear;3
+Russian;pecan;5
+Russian;pepper;339
+Russian;peppermint;1
+Russian;pie crust;1
+Russian;pimiento;1
+Russian;pine;1
+Russian;pineapple;7
+Russian;plum;2
+Russian;pomegranate;5
+Russian;poppy seed;8
+Russian;pork;30
+Russian;potato;149
+Russian;potato chip;1
+Russian;prune;9
+Russian;pumpkin;1
+Russian;rabbit;3
+Russian;radish;10
+Russian;raisin;38
+Russian;raspberry;6
+Russian;rice;29
+Russian;rose;1
+Russian;rosemary;7
+Russian;rum;4
+Russian;rutabaga;1
+Russian;rye;2
+Russian;saffron;2
+Russian;sage;2
+Russian;salmon;12
+Russian;salt;398
+Russian;sauerkraut;23
+Russian;scallion;46
+Russian;semolina;3
+Russian;sesame;2
+Russian;shallot;7
+Russian;sherry;8
+Russian;shortening;6
+Russian;shrimp;1
+Russian;sirloin;20
+Russian;sorrel;2
+Russian;sourdough;1
+Russian;soy sauce;5
+Russian;spaghetti;1
+Russian;spinach;7
+Russian;squash;1
+Russian;star anise;1
+Russian;steak;16
+Russian;strawberry;3
+Russian;string bean;1
+Russian;sturgeon;1
+Russian;sugar;266
+Russian;sultana;1
+Russian;summer savory;1
+Russian;sunflower;4
+Russian;sweet potato;1
+Russian;syrup;7
+Russian;tamarind;1
+Russian;tangerine;1
+Russian;tapioca;3
+Russian;tarragon;11
+Russian;tea;11
+Russian;thyme;21
+Russian;tomato;115
+Russian;topping;1
+Russian;trout;1
+Russian;tuna;1
+Russian;turkey;5
+Russian;turmeric;2
+Russian;turnip;3
+Russian;vanilla;50
+Russian;veal;5
+Russian;vegetable broth;8
+Russian;vegetable oil;106
+Russian;vegetable stock;10
+Russian;vermouth;4
+Russian;vinegar;92
+Russian;vodka;20
+Russian;walnut;36
+Russian;water;189
+Russian;wheat;17
+Russian;whiskey;2
+Russian;wine;29
+Russian;yeast;56
+Russian;yogurt;27
+Russian;zucchini;6

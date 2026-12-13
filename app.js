@@ -4,10 +4,11 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const pct = v => v < 0.005 ? "<1%" : Math.round(v * 100) + "%";
 const byName = new Map(D.ingredients.map(row => [row[0], row.slice(1)]));
 const rowOf = new Map(D.ingredients.map((row, i) => [row[0], i]));
-const TURKISH = D.cuisines.length;
-let view = 0; // 0: without Turkish, 1: with it, 2: main dishes only, 3: desserts only, 4: Food.com's Turkish
-const cuisines = () => view ? [...D.cuisines, D.turkish[view - 1].cuisine] : D.cuisines;
-const uses = (p, i) => i === TURKISH ? D.turkish[view - 1].counts[rowOf.get(p)] : byName.get(p)[i];
+const ADDED = D.cuisines.length;
+// 0: nothing added. Then Turkish: all, main dishes, desserts, Food.com's. Then a second Spanish, Iraqi, Pakistani, Russian.
+let view = 0;
+const cuisines = () => view ? [...D.cuisines, D.views[view - 1].cuisine] : D.cuisines;
+const uses = (p, i) => i === ADDED ? D.views[view - 1].counts[rowOf.get(p)] : byName.get(p)[i];
 const picks = [];
 let chosen = D.cuisines.findIndex(c => c.id === "italian");
 
@@ -41,12 +42,12 @@ function showPicks() {
 /* The family tree: nested lists, drawn sideways on wide screens and top to bottom on narrow ones. */
 const leaves = node => node.kids ? node.kids.flatMap(leaves) : [node.cuisine];
 
-/* Turkish's branch goes first, so choosing a view shows where it landed without scrolling. */
-function turkishFirst(node) {
-  node.kids?.forEach(turkishFirst);
-  node.kids?.sort((a, b) => leaves(b).includes(TURKISH) - leaves(a).includes(TURKISH));
+/* The added cuisine's branch goes first, so choosing a view shows where it landed without scrolling. */
+function addedFirst(node) {
+  node.kids?.forEach(addedFirst);
+  node.kids?.sort((a, b) => leaves(b).includes(ADDED) - leaves(a).includes(ADDED));
 }
-D.turkish.forEach(v => turkishFirst(v.tree));
+D.views.forEach(v => addedFirst(v.tree));
 
 function drawTree() {
   const odds = picks.length ? probabilities() : null;
@@ -54,7 +55,7 @@ function drawTree() {
   const item = (node, key) => {
     const p = odds ? leaves(node).reduce((s, i) => s + odds[i], 0) : 0;
     const chance = p >= 0.1 ? el("b", { textContent: " " + pct(p) }) : "";
-    const li = el("li", { className: (node.kids ? "fork" : "leaf") + (p >= 0.2 ? " lit" : "") + (node.cuisine === TURKISH ? " new" : "") });
+    const li = el("li", { className: (node.kids ? "fork" : "leaf") + (p >= 0.2 ? " lit" : "") + (node.cuisine === ADDED ? " new" : "") });
     if (!node.kids) {
       li.append(el("span", { className: "limb" }, el("span", { textContent: node.label })),
         el("button", { className: "name", type: "button", ariaPressed: String(node.cuisine === chosen), onclick: () => show(node.cuisine) },
@@ -71,23 +72,27 @@ function drawTree() {
 
 function show(i) { choose(i); $("cuisine").scrollIntoView(); }
 
-const currentTree = () => view ? D.turkish[view - 1].tree : D.tree;
+const currentTree = () => view ? D.views[view - 1].tree : D.tree;
 
 const VERDICTS = [
   "Three tidy families. Greek sits by Italian, African by Middle Eastern. So where would you put Turkish?",
   "Not with Greek, not with the Middle East. Turkish lands on its own beside butter, flour and egg, and the other two families merge into one.",
   "Count only its main dishes and Turkish crosses over to olive oil, with Greek, Italian and Middle Eastern. Its sweets, soups, salads and breakfasts had pulled it to Europe. The other cuisines still count every recipe.",
   "Desserts alone go straight back to butter, flour and egg, closest to Scandinavian, British and Central European cooking. That was the pull. The other cuisines still count every recipe.",
-  "Now take the recipes Food.com’s users labelled Turkish instead. They pair off with Middle Eastern cooking, and the tidy answer is back. Same cuisine name, different recipes: who chose and labelled them moved it."
+  "Now take the recipes Food.com’s users labelled Turkish instead. Turkish pairs off with Middle Eastern cooking, as you might expect. The tree still does not go back: it has five top branches, and Indian stands alone. Same cuisine name, different recipes.",
+  "Add a second Spanish collection, from Food.com. It lands right beside the first, just where it should. The three families still break into eight branches.",
+  "Add Iraqi, from only 108 recipes. It joins Middle Eastern and African cooking, and the three families hold. Not every newcomer breaks them.",
+  "Add Pakistani, from 163 recipes. It pairs off with Indian, and the tree splits into seven top branches.",
+  "Add Russian. It lands with Eastern European, as you might guess. Even so, the other two families merge into one."
 ];
 
 function setView(next) {
   view = next;
-  if (!view && chosen === TURKISH) chosen = D.cuisines.findIndex(c => c.id === "italian");
+  if (!view && chosen === ADDED) chosen = D.cuisines.findIndex(c => c.id === "italian");
   $("verdict").textContent = VERDICTS[view];
   $("odds").textContent = `Odds assume all ${cuisines().length} cuisines are equally likely.`;
   document.querySelectorAll("[data-view]").forEach(b => b.ariaPressed = String(Number(b.dataset.view) === view));
-  choose(view ? TURKISH : chosen);
+  choose(view ? ADDED : chosen);
   showPicks();
 }
 
