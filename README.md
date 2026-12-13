@@ -1,6 +1,7 @@
 # Culinaria
 
-What sets 23 cuisines apart: a family tree split by ingredients, a closer look at each, and an ingredient picker.
+What sets 23 cuisines apart: a family tree split by ingredients, and what happens to it when Turkish cuisine is added
+(all its recipes, only its main dishes, only its desserts). Plus a closer look at each cuisine and an ingredient picker.
 
 - Live: https://muratcanozdemir.github.io/culinaria/ (a push to `main` deploys it).
 - Local: open `index.html`. No build step.
