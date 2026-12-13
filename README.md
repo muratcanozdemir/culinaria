@@ -4,13 +4,17 @@ What sets 23 cuisines apart: a family tree split by ingredients, a closer look a
 
 - Live: https://muratcanozdemir.github.io/culinaria/ (a push to `main` deploys it).
 - Local: open `index.html`. No build step.
-- Rebuild the data: `python3 -I tools/build.py` (reads `data/edgelist.csv`, writes `data.js`).
+- Rebuild the data: `python3 -I tools/build.py` (reads `data/edgelist.csv` and `data/turkish.csv`, writes `data.js`).
+- Redo the Turkish ingredient mapping: `python3 -I tools/turkish.py`.
 
 ## Data and licence
 
 Recipes: [CulinaryDB](https://cosylab.iiitd.edu.in/culinarydb/) (CC BY-NC-SA 3.0), taken from the prepared copy in
 [claudiocaprioli/ingredient-combination](https://github.com/claudiocaprioli/ingredient-combination).
 `data/edgelist.csv` and `data.js` carry that licence: non-commercial, with attribution, share alike.
+
+Turkish recipes: [104bit/turkish-recipe-dataset](https://huggingface.co/datasets/104bit/turkish-recipe-dataset) (MIT, as
+labelled there). `data/turkish.csv` holds only the mapped ingredient names per recipe.
 
 The code is [MIT](LICENSE). That licence does not cover the recipe data: `data/edgelist.csv` and `data.js` stay
 under CC BY-NC-SA 3.0 as above.

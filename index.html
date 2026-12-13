@@ -36,13 +36,19 @@
     <ul class="chips" id="picks" aria-label="Your ingredients"></ul>
     <div class="examples" id="examples"></div>
     <ol class="ranking" id="ranking" aria-live="polite"></ol>
-    <p class="note">Odds assume all 23 cuisines are equally likely.</p>
+    <p class="note" id="odds"></p>
   </div>
 </section>
 
 <section class="wrap" id="tree">
   <h2>A family tree</h2>
   <p class="lede">Each branch names what it uses more than its neighbours. Your ingredients light up the likely ones.</p>
+  <div class="views" role="group" aria-label="Turkish cuisine in the tree">
+    <button type="button" class="btn" data-view="0">Without Turkish</button>
+    <button type="button" class="btn" data-view="1">Now add Turkish</button>
+    <button type="button" class="btn" data-view="2">Only its main dishes</button>
+  </div>
+  <p class="verdict" id="verdict" role="status"></p>
   <noscript><p>The tree needs JavaScript.</p></noscript>
   <ul class="tree" id="branches"></ul>
 </section>
@@ -63,7 +69,8 @@
     <li>The tree shows likeness in these recipes, not history. Line length means nothing. Forks that rarely survived resampling are merged.</li>
     <li id="score"></li>
     <li>These are recipes as websites wrote them, mostly in the United States. They are not a record of what people eat.</li>
-    <li>Many cuisines have no branch of their own, Turkish, Persian, Russian and Ethiopian among them. That is a gap in the data, not a finding.</li>
+    <li>Turkish comes from a different collection, written in Turkish and tidied by AI models, so part of its difference is the source.</li>
+    <li>Persian, Russian, Ethiopian and many other cuisines have no branch of their own.</li>
     <li>Coverage is uneven: US American has 16,056 recipes, Portuguese 138.</li>
     <li>Only ingredients count. Cooking method, quantity and texture are missing.</li>
     <li>Names and types come from the database: “olive” includes olive oil, and sunflower oil counts as a flower.</li>
@@ -72,7 +79,7 @@
 </main>
 
 <footer class="wrap">
-  <p>Recipe data: <a href="https://cosylab.iiitd.edu.in/culinarydb/">CulinaryDB</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, as prepared by <a href="https://github.com/claudiocaprioli/ingredient-combination">Caprioli et al.</a> The figures here are our own and carry the same licence. Non-commercial.</p>
+  <p>Recipe data: <a href="https://cosylab.iiitd.edu.in/culinarydb/">CulinaryDB</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, as prepared by <a href="https://github.com/claudiocaprioli/ingredient-combination">Caprioli et al.</a> Turkish recipes: <a href="https://huggingface.co/datasets/104bit/turkish-recipe-dataset">104bit/turkish-recipe-dataset</a>, MIT. The figures here are our own and carry the same licence. Non-commercial.</p>
 </footer>
 <script src="data.js"></script>
 <script src="app.js"></script>

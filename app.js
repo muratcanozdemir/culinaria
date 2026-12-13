@@ -3,6 +3,11 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const pct = v => v < 0.005 ? "<1%" : Math.round(v * 100) + "%";
 const byName = new Map(D.ingredients.map(row => [row[0], row.slice(1)]));
+const rowOf = new Map(D.ingredients.map((row, i) => [row[0], i]));
+const TURKISH = D.cuisines.length;
+let view = 0; // 0: without Turkish, 1: with it, 2: with its main dishes only
+const cuisines = () => view ? [...D.cuisines, D.turkish[view - 1].cuisine] : D.cuisines;
+const uses = (p, i) => i === TURKISH ? D.turkish[view - 1].counts[rowOf.get(p)] : byName.get(p)[i];
 const picks = [];
 const narrow = matchMedia("(max-width: 60rem)");
 const opened = new Set();
@@ -11,7 +16,7 @@ let chosen = D.cuisines.findIndex(c => c.id === "italian");
 /* Try it: naive Bayes with every cuisine equally likely beforehand (same sum as tools/build.py). */
 function probabilities() {
   const V = D.ingredients.length;
-  const logs = D.cuisines.map((c, i) => picks.reduce((s, p) => s + Math.log((byName.get(p)[i] + D.alpha) / (c.total + D.alpha * V)), 0));
+  const logs = cuisines().map((c, i) => picks.reduce((s, p) => s + Math.log((uses(p, i) + D.alpha) / (c.total + D.alpha * V)), 0));
   const top = Math.max(...logs);
   const exp = logs.map(l => Math.exp(l - top));
   const sum = exp.reduce((a, b) => a + b, 0);
@@ -30,7 +35,7 @@ function showPicks() {
     const bar = el("span");
     bar.style.transform = `scaleX(${p})`;
     return el("li", {},
-      el("button", { className: "btn", type: "button", textContent: D.cuisines[i].name, onclick: () => show(i) }),
+      el("button", { className: "btn", type: "button", textContent: cuisines()[i].name, onclick: () => show(i) }),
       el("div", { className: "track" }, bar), el("output", { textContent: pct(p) }));
   }));
 }
@@ -44,11 +49,11 @@ function drawTree() {
   const item = (node, key) => {
     const p = odds ? leaves(node).reduce((s, i) => s + odds[i], 0) : 0;
     const chance = p >= 0.1 ? el("b", { textContent: " " + pct(p) }) : "";
-    const li = el("li", { className: (node.kids ? "fork" : "leaf") + (p >= 0.2 ? " lit" : "") });
+    const li = el("li", { className: (node.kids ? "fork" : "leaf") + (p >= 0.2 ? " lit" : "") + (node.cuisine === TURKISH ? " new" : "") });
     if (!node.kids) {
       li.append(el("span", { className: "limb" }, el("span", { textContent: node.label })),
         el("button", { className: "name", type: "button", ariaPressed: String(node.cuisine === chosen), onclick: () => show(node.cuisine) },
-          D.cuisines[node.cuisine].name, chance));
+          cuisines()[node.cuisine].name, chance));
       li.lastChild.dataset.key = key;
       return li;
     }
@@ -61,11 +66,41 @@ function drawTree() {
     if (open) li.append(el("ul", {}, ...node.kids.map((k, j) => item(k, key + "." + j))));
     return li;
   };
-  $("branches").replaceChildren(...D.tree.kids.map((k, j) => item(k, String(j))));
+  $("branches").replaceChildren(...currentTree().kids.map((k, j) => item(k, String(j))));
   if (focus) document.querySelector(`[data-key="${focus}"]`)?.focus({ preventScroll: true });
 }
 
 function show(i) { choose(i); $("cuisine").scrollIntoView(); }
+
+const currentTree = () => view ? D.turkish[view - 1].tree : D.tree;
+
+/* The list positions leading down to one cuisine, so a phone can open the way to it. */
+function pathTo(node, cuisine, key) {
+  if (!node.kids) return node.cuisine === cuisine ? [] : null;
+  for (const [j, kid] of node.kids.entries()) {
+    const found = pathTo(kid, cuisine, key === "" ? String(j) : key + "." + j);
+    if (found) return key === "" ? found : [key, ...found];
+  }
+  return null;
+}
+
+const VERDICTS = [
+  "Three tidy families. Greek sits by Italian, African by Middle Eastern. So where would you put Turkish?",
+  "Not with Greek, not with the Middle East. Turkish lands on its own beside butter, flour and egg, and the other two families merge into one.",
+  "Count only its main dishes and Turkish crosses over to olive oil, with Greek, Italian and Middle Eastern. Its sweets, soups, salads and breakfasts had pulled it to Europe. The other cuisines still count every recipe."
+];
+
+function setView(next) {
+  view = next;
+  if (!view && chosen === TURKISH) chosen = D.cuisines.findIndex(c => c.id === "italian");
+  opened.clear();
+  if (view) pathTo(currentTree(), TURKISH, "").forEach(key => opened.add(key));
+  $("verdict").textContent = VERDICTS[view];
+  $("odds").textContent = `Odds assume all ${cuisines().length} cuisines are equally likely.`;
+  document.querySelectorAll("[data-view]").forEach(b => b.ariaPressed = String(Number(b.dataset.view) === view));
+  choose(view ? TURKISH : chosen);
+  showPicks();
+}
 
 function add(text) {
   const name = text.trim().toLowerCase();
@@ -84,9 +119,9 @@ function add(text) {
 /* One cuisine */
 function choose(i) {
   chosen = i;
-  const c = D.cuisines[i];
+  const c = cuisines()[i];
   $("name").textContent = c.name + " cooking";
-  $("sub").textContent = `The ingredients that set it apart, from ${c.n.toLocaleString("en")} recipes. The thick bar is this cuisine, the thin one the average of all 23.`;
+  $("sub").textContent = `The ingredients that set it apart, from ${c.n.toLocaleString("en")} recipes. The thick bar is this cuisine, the thin one the average cuisine.`;
   const track = (v, cls) => { const bar = el("span"); bar.style.transform = `scaleX(${v})`; return el("div", { className: cls }, bar); };
   $("distinct").replaceChildren(
     el("thead", {}, el("tr", {}, ...["Ingredient", "Here", "Average", "Share of recipes"].map(t => el("th", { scope: "col", textContent: t })))),
@@ -94,8 +129,8 @@ function choose(i) {
       el("th", { scope: "row", textContent: g }), el("td", { textContent: pct(here) }), el("td", { textContent: pct(avg) }),
       el("td", {}, track(here, "track"), track(avg, "track avg"))))));
   $("near").replaceChildren("Closest to: ", ...c.near.flatMap((id, k) => {
-    const j = D.cuisines.findIndex(o => o.id === id);
-    return [k ? ", " : "", el("a", { href: "#cuisine", textContent: D.cuisines[j].name, onclick: () => choose(j) })];
+    const j = cuisines().findIndex(o => o.id === id);
+    return [k ? ", " : "", el("a", { href: "#cuisine", textContent: cuisines()[j].name, onclick: () => choose(j) })];
   }));
   drawTree();
 }
@@ -110,6 +145,6 @@ $("examples").replaceChildren("Try: ", ...[["soy sauce", "ginger"], ["olive", "b
 })));
 $("score").textContent = `The ingredient guesser was tested on recipes it had not seen. Averaged over the cuisines, its first guess was right ${pct(D.score.top1)} of the time and its top three ${pct(D.score.top3)}. A blind guess: ${pct(1 / D.cuisines.length)}.`;
 narrow.onchange = drawTree;
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => setView(Number(b.dataset.view)));
 picks.push("soy sauce", "ginger");
-choose(chosen);
-showPicks();
+setView(0);
